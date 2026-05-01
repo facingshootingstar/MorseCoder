@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>MorseCoder — Morse Code Translator</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head><body>
+<div class="app">
+    <h1 class="title">📡 Morse<span class="accent">Coder</span></h1>
+    <div class="mode-bar"><button class="mode active" id="mode-encode" onclick="setMode('encode')">Text → Morse</button><button class="mode" id="mode-decode" onclick="setMode('decode')">Morse → Text</button></div>
+    <textarea id="input" class="textarea" rows="4" placeholder="Type text here..." oninput="translate()"></textarea>
+    <div class="arrow">⬇</div>
+    <textarea id="output" class="textarea output" rows="4" readonly placeholder="Result..."></textarea>
+    <div class="actions">
+        <button class="btn btn-sm" onclick="navigator.clipboard.writeText(document.getElementById('output').value)">📋 Copy</button>
+        <button class="btn btn-sm" onclick="playMorse()">🔊 Play</button>
+        <button class="btn btn-sm" onclick="document.getElementById('input').value='';translate()">🗑️ Clear</button>
+    </div>
+    <div class="ref"><h3>Reference</h3><div class="ref-grid" id="ref-grid"></div></div>
+</div>
+<script src="app.js"></script>
+</body></html>
